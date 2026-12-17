@@ -1,24 +1,33 @@
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+
+# Python virtual environment
+backend/Include/
+backend/Lib/
+backend/Scripts/
+backend/share/
+backend/pyvenv.cfg
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Project archives
+*.zip
+
+# IDE files
+.vscode/
+.idea/
+
 # Logs
-logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?

@@ -1,122 +1,86 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+
+import {
+    BrowserRouter,
+    Route,
+    Routes,
+    Navigate
+} from "react-router-dom";
+
+import GuestLayout from "./layouts/GuestLayout";
+import UserLayout from "./layouts/UserLayout";
+import AdminLayout from "./layouts/AdminLayout";
+
+import AdminResumes from "./pages/admin/AdminResumes";
+
+import Home from "./pages/guest/Home";
+import About from "./pages/guest/About";
+import Login from "./pages/guest/Login";
+import Register from "./pages/guest/Register";
+
+import UHome from "./pages/user/UHome";
+import ResumeUpload from "./pages/user/ResumeUpload";
+import AllJobs from "./pages/user/AllJobs";
+import MatchingJobs from "./pages/user/MatchingJobs";
+
+import Dashboard from "./pages/admin/Dashboard";
+import ManageJob from "./pages/admin/Managejob";
+import Managejobseeker from "./pages/admin/Managejobseeker";
 
 function App() {
-  const [count, setCount] = useState(0)
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    return (
+        <BrowserRouter>
 
-      <div className="ticks"></div>
+            <Routes>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+                {/* Guest Routes */}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+                <Route path="/" element={<GuestLayout />}>
+                    <Route index element={<Home />} />
+                    <Route path="about" element={<About />} />
+                    <Route path="log" element={<Login />} />
+                    <Route path="reg" element={<Register />} />
+                </Route>
+
+                {/* User Routes */}
+
+                <Route path="/user" element={<UserLayout />}>
+
+                    <Route
+                        index
+                        element={<Navigate to="uhome" replace />}
+                    />
+
+                    <Route path="uhome" element={<UHome />} />
+                    <Route path="resumeup" element={<ResumeUpload />} />
+                    <Route path="alljob" element={<AllJobs />} />
+                    <Route path="mjob" element={<MatchingJobs />} />
+
+                </Route>
+
+                {/* Admin Routes */}
+
+                <Route path="/admin" element={<AdminLayout />}>
+
+                    <Route
+                        index
+                        element={<Navigate to="dashboard" replace />}
+                    />
+
+                    <Route path="dashboard" element={<Dashboard />} />
+
+                    <Route path="managejob" element={<ManageJob />} />
+
+                    <Route path="managejobs" element={<Managejobseeker />} />
+
+                    <Route path="manageresumes" element={<AdminResumes />} />
+
+                </Route>
+
+            </Routes>
+
+        </BrowserRouter>
+    );
 }
 
-export default App
+export default App;
